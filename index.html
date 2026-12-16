@@ -104,7 +104,7 @@ section:nth-of-type(even) .grid>svg{background:#fff}
 #trilha a.on span,#trilha:hover a span{opacity:1;transform:none}
 #trilha a.on span{color:var(--roxo);font-weight:500;box-shadow:0 2px 10px -4px rgba(64,0,120,.35)}
 #trilha a:focus-visible{outline:2px solid var(--vtx);outline-offset:2px;border-radius:6px}
-@media(min-width:1100px){#trilha{display:block}}
+@media(min-width:1100px){#trilha{display:block;opacity:0;transition:opacity .4s var(--ease);pointer-events:none}#trilha.vis{opacity:1;pointer-events:auto}}
 #barra{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--vtx);transform-origin:left;transform:scaleX(0);z-index:21}
 #pilula{position:fixed;left:50%;bottom:14px;transform:translate(-50%,20px);opacity:0;z-index:21;background:#fff;border:1px solid var(--linha);border-radius:999px;padding:6px 14px;font-size:13px;box-shadow:0 8px 24px -12px rgba(64,0,120,.4);white-space:nowrap;transition:opacity .3s var(--ease),transform .3s var(--ease);pointer-events:none}
 #pilula b{color:var(--roxo)}
@@ -303,7 +303,7 @@ links.forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();secs[a.data
 let atual=-1;
 function marca(){const y=innerHeight*.4;let k=0;secs.forEach((x,i)=>{if(x.getBoundingClientRect().top<y)k=i});
 const m=document.documentElement.scrollHeight-innerHeight;barra.style.transform=`scaleX(${m>0?scrollY/m:0})`;
-pil.classList.toggle('vis',k>0);
+pil.classList.toggle('vis',k>0);tr.classList.toggle('vis',k>0);
 if(k===atual)return;atual=k;
 links.forEach((a,i)=>{a.classList.toggle('on',i===k);a.classList.toggle('ok',i<k);if(i===k)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')});
 ets.forEach(e=>e.classList.toggle('on',e.dataset.e===T[k][0]));
